@@ -25,19 +25,24 @@ basi = {
     "daskaloi": daskaloi,
     "mathites": mathites,
 }
-print("Ti theleis na deis;")
-print("1) Mathites")
-print("2) Daskaloi")
-print("3) Mathimata")
-epilogi = input("Epilogi: ")
 
-while epilogi not in ["1", "2", "3"]:
-    print("Dialexe mia swsti epilogi!")
+
+def get_menu():
     print("Ti theleis na deis;")
     print("1) Mathites")
     print("2) Daskaloi")
     print("3) Mathimata")
+    print("back")
     epilogi = input("Epilogi: ")
+    return epilogi
+
+
+epilogi = get_menu()
+
+while epilogi not in ["1", "2", "3", "back"]:
+    print()
+    print("Dialexe mia swsti epilogi!")
+    epilogi = get_menu()
 
 if epilogi == "1":
     for mathitis in mathites.values():
@@ -48,3 +53,5 @@ elif epilogi == "2":
 elif epilogi == "3":
     for mathima in mathimata.values():
         print(f"- {mathima['name']}")
+elif epilogi == "back":
+    print("Epistrofi sto arxiko menu...")
